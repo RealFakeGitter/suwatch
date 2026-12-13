@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.buddyapps.suwatch">
+
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- so the notification can show the requesting app's real name -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+
+    <permission
+        android:name="com.buddyapps.suwatch.permission.SEND"
+        android:protectionLevel="signature" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="SU Watch"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <receiver
+            android:name=".RequestReceiver"
+            android:exported="true"
+            android:permission="com.buddyapps.suwatch.permission.SEND" />
+
+        <receiver
+            android:name=".DecisionReceiver"
+            android:exported="false" />
+    </application>
+</manifest>
